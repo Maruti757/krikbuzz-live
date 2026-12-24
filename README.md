@@ -112,3 +112,5 @@ npm test
 2. **Reconnect "thundering herd" on MongoDB**: If a tower blip drops 20k fans simultaneously, 20k `Ball.find({ seq: { $gt: since } })` queries hit MongoDB. **Fix**: Cache the recent ball log per match in Redis Streams / ring buffer in memory so 99% of replays never touch MongoDB.
 3. **In-memory rate limiter**: `rateLimit.js` stores sliding windows per process, which drifts across multiple replicas. **Fix**: Move chat rate-limit buckets to Redis atomic Lua scripts / sorted sets.
 4. **LLM API rate limits & latency**: Generating per-ball commentary or answering 10k fans asking "who is top scorer?" hits provider quotas. **Fix**: Generate ball commentary **once per delivery** (already done!), and cache identical "Ask the match" answers keyed by `(matchId, lastSeq, normalizedQuestion)`.
+#   k r i k b u z z - l i v e  
+ 
